@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="author" content="Lavan Nallainathan">
+<meta name="last-modified-by" content="Lavan Nallainathan">
+<meta name="theme-color" content="#f8f7f4">
+<title>Parts and costs | Kitchen &amp; lounge</title>
+<style>
+*{box-sizing:border-box}
+:root{background:#f8f7f4;color:#20382f;--line:#d5d9d1;--weak:#516359;--dark:#244333;--soft:#e7ede6;--gold:#994c1d;font:16px/1.46 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,dl,dd,fieldset{margin:0}
+body{padding:0 max(4vw,18px) 54px}
+main,header{margin:auto;max-width:1160px}
+header,nav,.row,.tools,.break,summary,.end,footer{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{padding:22px 0;border-bottom:1px solid var(--line)}
+header>a,h1,h2,#grand,.amount{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.045em;line-height:1.12}
+h1{font-size:clamp(2.4rem,4.6vw,3.7rem);margin-bottom:10px}
+header>a{font-size:clamp(1.6rem,3vw,2.1rem);text-decoration:none}
+h2{font-size:clamp(1.8rem,3vw,2.4rem)}
+button,select,input,a{font:inherit;color:inherit;touch-action:manipulation}
+a{text-underline-offset:3px}
+button,select{cursor:pointer}
+button,a.btn,nav a{font-size:.92rem;font-weight:500;display:inline-flex;align-items:center;justify-content:center;min-height:42px;text-decoration:none;border:1px solid #c5cec5;border-radius:30px;padding:7px 17px;background:none}
+button.primary,nav a:last-child{background:var(--dark);color:white;border-color:var(--dark)}
+nav,.tools{gap:8px;flex-wrap:wrap}
+button:hover,a.btn:hover,nav a:hover{box-shadow:inset 0 0 0 200px #80888021}
+a:focus-visible,button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #bd7a41;outline-offset:2px}
+.intro{padding:36px 0 25px}
+p,small{color:var(--weak)}
+.intro p{font-size:.97rem}
+.calculator{display:grid;grid-template-columns:minmax(0,1fr) 1.06fr;gap:clamp(30px,5vw,72px);align-items:start;border-top:1px solid var(--line);padding:28px 0 35px}
+.price{background:var(--dark);color:#fffefa;padding:clamp(21px,3vw,34px);border-radius:12px}
+#grand{display:block;font-size:clamp(3rem,5.45vw,4.4rem);margin:4px 0 6px}
+.price p,.price small{color:#e0ebe1}
+.price dl{margin-top:20px}
+.price .row{padding:9px 0;border-top:1px solid #ffffff40}
+.price .row:last-child{padding-bottom:0}
+.price dd{font-weight:600;white-space:nowrap}
+.controls{display:grid;gap:18px}
+label,legend{font-weight:600;font-size:.96rem}
+label,small{display:block}
+small{font-size:.86rem;line-height:1.5}
+select,input{background:#fffefa;border-radius:7px;border:1px solid #bdc8bd;padding:8px;min-height:43px;font-size:1rem}
+select{width:100%;text-overflow:ellipsis;margin:6px 0;max-width:100%}
+.controls>div{min-width:0}
+fieldset{border:0;padding:0;min-width:0}
+.choices{display:flex;gap:8px;margin:7px 0}
+.choices label{flex:1;position:relative;cursor:pointer}
+.choices input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+.choices span{display:block;text-align:center;border:1px solid #bdc8bd;padding:10px 6px;background:#fffefa;border-radius:7px;font-weight:500;font-size:.95rem}
+.choices input:checked+span{border-color:var(--dark);box-shadow:inset 0 0 0 1px var(--dark);background:var(--soft);font-weight:600}
+.choices input:focus-visible+span{outline:3px solid #bd7a41}
+.buffer{display:flex;align-items:center;justify-content:space-between;gap:9px}
+.buffer select{margin:0;width:100px}
+.break{align-items:flex-end;margin:0 0 16px;flex-wrap:wrap}
+.break p{margin-top:9px;font-size:.94rem;max-width:570px}
+.tools button{font-size:.9rem}
+details{border-top:1px solid var(--line)}
+summary{padding:18px 0;list-style:none;cursor:pointer;font-size:1.04rem;font-weight:550;line-height:1.3}
+summary:hover{color:#426a53}
+summary::-webkit-details-marker{display:none}
+summary::before{content:'+';flex:0 0 1.1rem;text-align:center;font-size:1.28rem;font-weight:400}
+details[open]>summary::before{content:'−'}
+summary .amount{margin-left:auto;font-size:1.55rem;letter-spacing:-.035em}
+.lines{padding:0 1.2rem;background:#fffefa;border-radius:9px;margin-bottom:18px}
+.line{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:16px;padding:16px 0;align-items:start}
+.line+.line{border-top:1px solid #e5e5df}
+.line h3{font-size:1rem;font-weight:600;line-height:1.4;margin-bottom:3px}
+.line small{max-width:680px}
+.itemmeta{margin-top:6px;font-size:.83rem;font-weight:500;color:#38644d}
+.itemmeta.allow{color:#8b4e24}
+.priceedit{display:flex;align-items:center;gap:7px;font-size:.91rem}
+.priceedit input{width:6.6rem;text-align:right;min-height:38px;padding:6px 7px;appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-inner-spin-button{appearance:none}
+.priceedit strong{min-width:5.6rem;text-align:right;font-weight:600}
+.priceedit input.changed{border-color:#b16e34;background:#fff8e8}
+.end{background:var(--soft);padding:18px;border-radius:7px;font-weight:600;flex-wrap:wrap}
+.end .amount{font-size:1.85rem}
+#status{font-size:.84rem;margin-top:12px}
+.notes{margin:34px 0 24px;border-top:1px solid var(--line);padding-top:26px}
+.notes>div{display:grid;grid-template-columns:1fr 1fr;gap:20px 36px;margin:20px 0 26px}
+.notes h3{font-size:1rem;margin-bottom:5px;font-weight:600}
+.notes p,footer{font-size:.93rem;line-height:1.55}
+footer{padding-top:16px;border-top:1px solid var(--line);flex-wrap:wrap}
+@media(max-width:800px){
+.calculator{grid-template-columns:1fr;gap:23px;padding:18px 0 30px}
+.intro{padding:24px 0 17px}.price{padding:22px}.controls{gap:13px}
+.notes>div{grid-template-columns:1fr}.line{display:flex;flex-direction:column;gap:12px}
+.priceedit{width:100%}.priceedit strong{margin-left:auto}.lines{padding:0 .9rem}
+header{padding:15px 0;flex-wrap:wrap}nav{gap:6px}
+nav a,.tools button{font-size:.875rem;padding:7px 13px}
+summary{gap:8px;font-size:.98rem}summary .amount{font-size:1.34rem}
+.end{padding:14px;gap:8px}.end .amount{font-size:1.58rem}
+}
+@media(max-width:530px){header{display:block}nav{margin-top:13px}nav a{flex:1;padding:6px 7px;min-height:39px}header>a{font-size:1.65rem}.tools{justify-content:start}.tools button{font-size:.85rem;padding:6px 11px}h1{font-size:2.3rem}.price .row{font-size:.92rem}.priceedit input{width:6rem}.end{font-size:.9rem}}
+@media print{
+:root{background:white;font-size:11pt}header,button,.tools,footer,#status{display:none!important}
+body{padding:0}.price{background:none!important;color:#20382f;padding:0}#grand{font-size:2rem}
+.price p,.price small{color:#20382f}.price .row{border-color:#ccc}
+.calculator{grid-template-columns:1fr 1fr;gap:28px}.line{display:grid;break-inside:avoid;padding:9px 0}
+.priceedit input{width:66px;border:0;min-height:auto}
+.notes>div>div{break-inside:avoid}summary{break-after:avoid}summary::before{display:none}
+.choices label:has(input:not(:checked)){display:none}
+}
+</style></head>
+<body>
+<header>
+<a href="./">Kitchen &amp; lounge</a>
+<nav aria-label="Design views"><a href="./">Render</a><a href="./model.html">3D model</a><a href="./model.html#plan">Floor plan</a></nav>
+</header>
+<main>
+<section class="intro"><h1>Parts and costs</h1>
+<p>4.77 × 2.91 m kitchen · Prices checked 20 December 2026 · GBP including VAT where applicable</p></section>
+<div id="error" role="alert" hidden>Prices could not load. <a href="./parts-and-costs.csv">Download the parts list</a> or reload the page.</div>
+<noscript><a href="./parts-and-costs.csv">Download the parts list</a> to see all prices.</noscript>
+<div class="calculator">
+<div class="price" aria-live="polite">
+<span>Estimated budget including contingency</span>
+<output id="grand">£25,927</output>
+<small id="choice">One structural opening · Quartz · 15%</small>
+<dl><div class="row"><dt id="listedLabel">B&amp;Q priced items</dt><dd id="listed">£3,690.60</dd></div>
+<div class="row"><dt id="allowLabel">Other parts and work</dt><dd id="other">£18,855</dd></div>
+<div class="row"><dt>Subtotal</dt><dd id="sum">£22,545.60</dd></div>
+<div class="row"><dt id="contLabel">Contingency · 15%</dt><dd id="cont">£3,381.84</dd></div></dl>
+</div>
+<section class="controls" aria-label="Compare estimates">
+<div><label for="wall">What does the wall support?</label>
+<select id="wall"><option value="Partition">Non-load-bearing partition</option><option value="Steel" selected>One structural opening</option><option value="Complex">More complex structural work</option></select>
+<small id="wallnote">Assumes one beam. An engineer needs to check the arch, doorway and wall between the rooms.</small>
+<label id="returnlabel" style="font-size:.89rem;display:flex;align-items:center;gap:8px;margin-top:9px;font-weight:500"><input type="checkbox" id="extra" style="width:18px;height:18px;min-height:18px;margin:0;accent-color:#244333">Remove a second, non-structural partition</label></div>
+<fieldset><legend>Worktop</legend><div class="choices">
+<label><input name="worktop" type="radio" value="Quartz" checked><span>Fitted quartz</span></label>
+<label><input name="worktop" type="radio" value="Laminate"><span>Laminate</span></label>
+</div><small id="worknote">Includes templating, cut-outs and fitting.</small></fieldset>
+<div class="buffer"><label for="reserve">Contingency for unforeseen work</label>
+<select id="reserve"><option>0%</option><option>5%</option><option>10%</option><option selected>15%</option><option>20%</option><option>25%</option></select></div>
+</section>
+</div>
+<section>
+<div class="break"><div><h2>Itemised estimate</h2><p>Open a section to see quantities and supplier links. Replace unit prices with quotes to recalculate the total.</p></div>
+<div class="tools"><button id="expand">Open all</button><button id="reset">Reset</button><button id="save" class="primary">Save CSV ↓</button></div></div>
+<div id="groups"></div>
+<div class="end"><span>Total with contingency</span><output class="amount" id="total">£25,927.44</output></div>
+<p id="status">Changes stay in this tab until you reload. Save a CSV to keep your figures. The public estimate stays unchanged.</p>
+</section>
+<section class="notes">
+<h2>Before ordering</h2>
+<div>
+<div><h3>Confirm the opening and staircase</h3><p>The room width does not tell us the beam span. Have a structural engineer check both openings and any return wall. Ask <a href="https://www.cornwall.gov.uk/planning-and-building-control/building-control/making-an-application/domestic-building-control-fees/">Building Control</a> about <a href="https://www.buildingcontrolpartnershiphants.gov.uk/guides/taking-down-an-internal-wall/">escape past the kitchen</a> before removing the wall. Major fire protection measures or extra foundations would need separate prices.</p></div>
+<div><h3>Check the oven tower</h3><p>The image shows a shorter upper oven. This estimate uses two full-size singles, one retained and one new <a href="https://www.bosch-home.co.uk/en/product/cooking-and-baking/ovens/built-in-ovens/HHF113BA0B">Bosch HHF113BA0B</a>. Confirm both model numbers, support shelves, ventilation and ceiling height against the <a href="https://media.diy.com/is/content/KingfisherDigital/generic-kitchen-price-list-UKKitchenspricelist-Kitchens~bbfd9d4af1693997dd7af870a835a433cb0f0393pdf#page=4">B&amp;Q kitchen guide</a> before ordering.</p></div>
+<div><h3>Allow for two ovens running together</h3><p>The new Bosch is 2.4 kW with a 13 A UK plug. Have an electrician check the combined load, existing circuits, supply and earthing, and specify suitable connections. Ask for the installation certificate and <a href="https://www.westminster.gov.uk/planning-building-and-environmental-regulations/building-control/home-electrical-safety">Building Regulations paperwork</a> for the board and any new circuits.</p></div>
+<div><h3>Keep the gas hob</h3><p>The illustration shows a flat hob. The budget moves the existing built-in gas hob to the opposite side. Have a <a href="https://www.hse.gov.uk/gas/employers.htm">Gas Safe registered engineer</a> qualified for hobs confirm the pipe route, ventilation, extractor clearances and connection.</p></div>
+</div>
+<p>The cabinet sizes are a provisional take-off from the model. Ask <a href="https://www.diy.com/services/installation">B&amp;Q</a> for a measured plan and itemised quote. The amounts marked “Allowance” are estimates, including where a link shows a comparable range. Prices exclude promotions. The estimate keeps the patio doors, window, boiler, lounge floor and furniture. It assumes a freestanding fridge and a local heat-safe splashback. Matching the illustrated integrated fridge and full-height stone would cost more. Whole-house rewiring, supply upgrades, asbestos removal and major hidden defects are outside this budget.</p>
+</section>
+<footer><a href="./">← Back to the design</a><a href="./parts-and-costs.csv" download>Original parts list with alternatives</a></footer>
+</main>
+<script src="./costs.js"></script></body></html>

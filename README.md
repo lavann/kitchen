@@ -1,6 +1,6 @@
 # Kitchen & lounge
 
-[Open the kitchen design](https://lavann.github.io/kitchen/) · [Explore the 3D model](https://lavann.github.io/kitchen/model.html) · [Move the table in the floor plan](https://lavann.github.io/kitchen/model.html#plan)
+[Open the kitchen design](https://lavann.github.io/kitchen/) · [Look from the top step](https://lavann.github.io/kitchen/stairs.html) · [Explore the 3D model](https://lavann.github.io/kitchen/model.html) · [Move the table in the floor plan](https://lavann.github.io/kitchen/model.html#plan)
 
 The render illustrates the finishes. The 3D model uses a 4.77 × 2.91 m kitchen and a 1.80 × 0.90 m dining table. The floor plan allows about 61 cm (2 ft) between the top step and the end of the worktop on the right. This is an approximate measurement to check on site. The remaining lounge dimensions, chair sizes and fittings are estimates.
 

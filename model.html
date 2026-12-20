@@ -19,8 +19,8 @@ main{min-height:0;flex:1;position:relative;display:grid;place-items:center}
 main canvas, main img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 main canvas{touch-action:none;outline-offset:-4px;cursor:grab}
 main canvas:active{cursor:grabbing}
-body[data-view=lounge] canvas{clip-path:inset(13px clamp(8px,2.05vw,32px) round 16px)}
-@media(max-height:530px){body[data-view=lounge] canvas{clip-path:none}}
+body:is([data-view=lounge],[data-view=hob],[data-view=ovens]) canvas{clip-path:inset(13px clamp(8px,2.05vw,32px) round 16px)}
+@media(max-height:530px){body:is([data-view=lounge],[data-view=hob],[data-view=ovens]) canvas{clip-path:none}}
 .touch{display:none}
 @media(pointer:coarse),(max-width:580px){.desktop{display:none}.touch{display:inline}}
 .tools,nav{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:28px;background:var(--paper);border:1px solid var(--edge);box-shadow:0 3px 12px #1e271c08}
@@ -134,6 +134,25 @@ header .tools{margin-left:auto}
 }
 @media(max-height:530px) and (orientation:landscape){header .back{pointer-events:all;background:#faf9f4;padding:4px 7px}header>div:first-of-type{display:none}}
 @media(max-width:390px){#planpanel .reading,footer p{font-size:.75rem}}
+nav button{white-space:nowrap}
+@media(max-width:665px){
+ .live nav{display:inline-grid;grid-template-columns:repeat(3,1fr);width:min(100%,420px);border-radius:24px}
+ nav button{padding:0 4px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ .live nav{display:inline-flex;width:auto;max-width:100%}
+ body.live[data-view=plan] #planpanel{display:flex}
+ #planpanel .adjust{width:100%}
+ #planpanel .ends{font-size:11px}
+ #planpanel .reading{width:100%;grid-template-columns:1fr max-content;gap:0 4px;font-size:12px}
+ #planpanel .reading output{font-size:16px}
+ nav button{min-width:0;font-size:clamp(11px,2.2vw,13px);padding:0 clamp(3px,1.35vw,16px)}
+ body[data-view=visual] #visualhint{position:static;width:max-content;margin:4px auto 0}
+ body[data-view=visual] #visual{padding:48px 2vw 82px}
+}
+#dimensions #stairLine{stroke:#874e17;stroke-width:1.8}
+#dimensions #stairText{fill:#7a4617;stroke-width:6px;font-size:13px}
+@media(max-width:500px){#dimensions #stairText{font-size:12px}}
 </style>
 </head>
 <body>
@@ -146,12 +165,13 @@ header .tools{margin-left:auto}
 </div>
 </header>
 <main>
-<img id="still" alt="Concept render of the proposed open-plan kitchen and lounge" src="./overview.jpg">
+<img id="still" alt="Concept render of the proposed open-plan kitchen and lounge" src="./overview.jpg?v=bosch1">
 <canvas tabindex="0" aria-label="Interactive 3D model of the kitchen and lounge" aria-describedby="hint"></canvas>
-<img id="visual" role="button" tabindex="0" alt="Enlarge the illustrative view from the lounge with the dining table, oak floor and cream cabinets" src="./proposed.png" data-model="./perspective.jpg">
-<svg id="dimensions" aria-label="The kitchen is 4.77 metres wide and 2.91 metres deep internally" xmlns="http://www.w3.org/2000/svg">
+<img id="visual" role="button" tabindex="0" alt="Enlarge the illustrative view from the lounge with the dining table, stacked ovens and gas hob" src="./proposed.png?v=bosch1" data-model="./perspective.jpg?v=bosch1">
+<svg id="dimensions" aria-label="The kitchen measures 4.77 by 2.91 metres. The top step is about 61 centimetres from the end of the right-hand worktop." xmlns="http://www.w3.org/2000/svg">
 <path id="widthLine"/><text id="widthText">4.77 m</text>
 <path id="depthLine"/><text id="depthText">2.91 m</text>
+<g><title>Top step to worktop, approximately two feet</title><path id="stairLine"/><text id="stairText">≈ 61 cm</text></g>
 </svg>
 </main>
 <section id="planpanel" aria-label="Try a different table position in the plan">
@@ -169,9 +189,11 @@ header .tools{margin-left:auto}
 <button data-view="overview" aria-pressed="true">Overview</button>
 <button data-view="plan" aria-pressed="false">Floor plan</button>
 <button data-view="lounge" aria-pressed="false">From lounge</button>
+<button data-view="hob" aria-pressed="false">Gas hob</button>
+<button data-view="ovens" aria-pressed="false">Ovens</button>
 <button data-view="visual" aria-pressed="false">Render</button>
 </nav><div id="visualhint"><button id="swap" type="button">Show the 3D model render</button><p id="which">Illustrative finishes. Tap the image to enlarge.</p></div>
-<p id="planhint">Table moves in plan only. Chair sizes are estimated.</p>
+<p id="planhint">The 61 cm gap runs from the top step to the worktop. The table moves in plan only.</p>
 <p id="hint"><span class="desktop">Drag to rotate · Scroll to zoom · Shift + drag to pan</span><span class="touch">Drag to rotate · Pinch to zoom · Two fingers to pan</span></p>
 <p id="message" role="status">Loading the 3D model…</p>
 <noscript><p>This browser is displaying a still preview. Open the file in a browser with JavaScript and WebGL enabled to rotate the model.</p></noscript>
@@ -179,7 +201,7 @@ header .tools{margin-left:auto}
 <script>
 'use strict';
 const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),frame=document.querySelector('main'),buttons=Array.from(document.querySelectorAll('nav button'));
-const cfg={"groups": [235308, 1008, 1008, 12240, 52632, 6, 12, 56604, 0, 0, 0, 0, 0, 0, 0, 0], "verts": 130827, "dims": [208, 116, 268], "origin": [-0.20000000298023224, -0.15000000596046448, -3.125], "spacing": 0.025, "back": 1.4997464482672178, "front": 0.29908384541164956};
+const cfg={"groups": [283434, 1008, 1008, 12240, 52632, 6, 12, 56604, 0, 0, 0, 0, 0, 0, 0, 0], "verts": 155395, "dims": [208, 116, 268], "origin": [-0.20000000298023224, -0.15000000596046448, -3.125], "spacing": 0.025, "back": 1.4997464482672178, "front": 0.29908384541164956};
 const VERT=`#version 300 es
 precision highp float;
 layout(location=0) in vec3 pos;
@@ -309,6 +331,9 @@ function dimensions(c){
     const endX=x+4.77*step,endY=y+2.91*step,dy=y-.14*step-20,dx=x-.13*step-20;
     $('widthLine').setAttribute('d',`M${x},${y-.14*step-3}V${dy-7}M${endX},${y-.14*step-3}V${dy-7}M${x-4},${dy}H${endX+4}M${x-4},${dy+4}l8,-8M${endX-4},${dy+4}l8,-8`);
     $('depthLine').setAttribute('d',`M${x-.13*step-3},${y}H${dx-7}M${x-.13*step-3},${endY}H${dx-7}M${dx},${y-4}V${endY+4}M${dx-4},${y+4}l8,-8M${dx-4},${endY+4}l8,-8`);
+    const sx=endX-.33*step,top=endY-.013*step,bottom=top+.6096*step,mid=(top+bottom)/2;
+    $('stairLine').setAttribute('d',`M${sx},${top}V${bottom}M${sx-5},${top}h10M${sx-5},${bottom}h10M${sx},${mid}H${endX+1}`);
+    $('stairText').setAttribute('transform',`translate(${endX+30} ${mid})`);
     $('widthText').setAttribute('transform',`translate(${(x+endX)/2} ${dy})`);
     $('depthText').setAttribute('transform',`translate(${dx} ${(y+endY)/2}) rotate(-90)`);
 }
@@ -321,6 +346,7 @@ function updateDining(){
     $('defaultTable').disabled=n===0;
     draw(true);
 }
+const closeup=name=>name==='hob'||name==='ovens';
 function preset(name){
     const ratio=frame.clientWidth/frame.clientHeight;
     if(name==='lounge'){
@@ -328,10 +354,12 @@ function preset(name){
         return {center,yaw:-.023,pitch:.089,dist,half:dist*limit(.813/ratio,.41,.92),projection:1,dx:0,dy:0};
     }
     const plan=name==='plan',land=innerHeight<=530&&innerWidth>innerHeight;
+    if(name==='ovens')return {center:[.63,1.086,-2.152],yaw:1.45,pitch:.047,dist:1.70,half:Math.max(land?.91:.82,.51/ratio),projection:1,dx:0,dy:0};
+    if(name==='hob')return {center:[4.455,.943,-1.31],yaw:-1.30,pitch:.79,dist:1.12,half:Math.max(land?.424:.355,.452/ratio),projection:1,dx:0,dy:0};
     if(plan){
         const w=frame.clientWidth,h=frame.clientHeight;
-        const unit=Math.max(1,Math.min((w-56)/5.03,(h-(land?115:56))/6.41));
-        return {center:[2.385,.89,.155],yaw:0,pitch:Math.PI/2,projection:0,dist:12,half:h/(2*unit),dx:30/w,dy:-(land?8:30)/h};
+        const unit=Math.max(1,Math.min((w-111)/5.03,(h-(land?115:56))/6.41));
+        return {center:[2.385,.89,.155],yaw:0,pitch:Math.PI/2,projection:0,dist:12,half:h/(2*unit),dx:-10/w,dy:-(land?8:30)/h};
     }
     const c={center:[2.385,.89,.155],yaw:plan?0:.082,pitch:plan?Math.PI/2:.685,projection:plan?0:1};
     const [r,u,b]=basis(c),coords=corners.map(p=>[r,u,b].map(a=>dot(a,add(p,c.center,-1))));
@@ -365,6 +393,7 @@ function draw(moving=false){
 }
 function select(name,animate=true){
     cancelAnimationFrame(transition);
+    if(closeup(name)||closeup(mode)||mode==='visual')animate=false;
     mode=name;document.body.dataset.view=name;buttons.forEach(b=>b.setAttribute('aria-pressed',String(name===b.dataset.view)));
     if(name==='visual')return;
     const next=preset(name);
@@ -384,7 +413,7 @@ function edit(){cancelAnimationFrame(transition);if(mode==='plan'&&current.proje
 function zoom(factor){
     edit();
     let c=current;
-    c.half=limit(c.half*factor,.34,24);
+    c.half=limit(c.half*factor,closeup(mode)?.10:.34,24);
     draw(true);
 }
 function orbit(x,y){
@@ -392,6 +421,15 @@ function orbit(x,y){
     edit();let c=current;
     c.yaw-=x*.007;
     c.pitch=limit(c.pitch+y*.006,.037,Math.PI/2);
+    // Keep close-up cameras on the room side of the units, clear of the extractor.
+    if(mode==='hob'){
+        c.yaw=limit(c.yaw,-2.5,-.63);
+        c.pitch=limit(c.pitch,.17,1.15);
+    }
+    if(mode==='ovens'){
+        c.yaw=limit(c.yaw,.62,1.89);
+        c.pitch=Math.min(c.pitch,.82);
+    }
     c.dx*=.976;c.dy*=.976;
     draw(true);
 }
@@ -551,7 +589,7 @@ function software(vertices,indices) {
 
 async function launch(){
     gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
-    const res=await fetch('./scene.bin'); if(!res.ok)throw new Error('Model unavailable');const gz=new Uint8Array(await res.arrayBuffer());
+    const res=await fetch('./scene.bin?v=bosch1'); if(!res.ok)throw new Error('Model unavailable');const gz=new Uint8Array(await res.arrayBuffer());
     
     const decoded=gz[0]===31&&gz[1]===139 ? new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : gz;
     const nIndex=cfg.groups.reduce((s,x)=>s+x,0);
@@ -618,7 +656,9 @@ async function launch(){
 }
 function activate(){
     document.body.classList.add('live');
-    select(['plan','lounge','overview','visual'].includes(location.hash.slice(1))?location.hash.slice(1):'overview',false);controls();
+    const fromLink=()=>select(buttons.find(b=>b.dataset.view===location.hash.slice(1))?.dataset.view||'overview',false);
+    fromLink();controls();
+    window.addEventListener('hashchange',fromLink);
 }
 function fallback(reason){
     console.warn(reason);render=null;cancelAnimationFrame(pending);cancelAnimationFrame(transition);document.body.classList.remove('live');

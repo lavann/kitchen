@@ -2,7 +2,9 @@
 
 [Open the kitchen design](https://lavann.github.io/kitchen/) · [Explore the 3D model](https://lavann.github.io/kitchen/model.html) · [Move the table in the floor plan](https://lavann.github.io/kitchen/model.html#plan)
 
-The render illustrates the finishes. The 3D model uses a 4.77 × 2.91 m kitchen and a 1.80 × 0.90 m dining table. The lounge, chair sizes and fittings are estimates.
+The render illustrates the finishes. The 3D model uses a 4.77 × 2.91 m kitchen and a 1.80 × 0.90 m dining table. The floor plan allows about 61 cm (2 ft) between the top step and the end of the worktop on the right. This is an approximate measurement to check on site. The remaining lounge dimensions, chair sizes and fittings are estimates.
+
+Open the [gas hob](https://lavann.github.io/kitchen/model.html#hob) or the [two stacked full-size ovens](https://lavann.github.io/kitchen/model.html#ovens) for a close-up. The four-burner black glass hob and matching black oven fronts are illustrative. Confirm the existing appliance models before ordering.
 
 Drag to rotate, pinch or scroll to zoom, and use **Floor plan** to try another table position. The slider affects the floor plan only.
 
@@ -17,7 +19,7 @@ Drag to rotate, pinch or scroll to zoom, and use **Floor plan** to try another t
 | One structural opening and a second short partition | £27,307 | £25,822 |
 | More complex supporting walls | £30,799 | £29,313 |
 
-The starting estimate assumes one structural opening, quartz and six chairs around the existing table. It includes a retained built-in gas hob moved to the opposite wall, a second [Bosch Series 2 HHF113BA0B](https://www.diy.com/departments/bosch-series-2-hhf113ba0b-built-in-single-multi-function-electric-oven-black/4242005048328_BQ.prd), the kitchen electrical work and a replacement consumer unit. The two full-height single ovens need a different door and drawer arrangement from the illustrated tower. The [Bosch specification](https://www.bosch-home.co.uk/en/product/cooking-and-baking/ovens/built-in-ovens/HHF113BA0B) confirms a UK plug, 13 A fuse and 2.4 kW rating. Check both appliances with the fitter and electrician.
+The starting estimate assumes one structural opening, quartz and six chairs around the existing table. It includes a retained built-in gas hob moved to the opposite wall, a second [Bosch Series 2 HHF113BA0B](https://www.diy.com/departments/bosch-series-2-hhf113ba0b-built-in-single-multi-function-electric-oven-black/4242005048328_BQ.prd), the kitchen electrical work and a replacement consumer unit. The model shows both full-size ovens in one tower with a drawer below. Confirm the door and drawer dimensions against the supplier’s plan. The [Bosch specification](https://www.bosch-home.co.uk/en/product/cooking-and-baking/ovens/built-in-ovens/HHF113BA0B) confirms a UK plug, 13 A fuse and 2.4 kW rating. Check both appliances with the fitter and electrician.
 
 ### Reading the prices
 

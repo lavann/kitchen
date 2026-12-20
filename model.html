@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="author" content="Lavan Nallainathan">
+<meta name="last-modified-by" content="Lavan Nallainathan">
+<meta name="theme-color" content="#f6f4ef">
+<title>Kitchen &amp; lounge | 3D concept</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#27392f;background:#f6f4ef;--paper:#fffefa;--edge:#dddcd4;--quiet:#68726a}
+*{box-sizing:border-box}
+body,h1,p{margin:0}
+body{height:100vh;height:100dvh;overflow:hidden;display:flex;flex-direction:column;overscroll-behavior:none}
+header{padding:max(24px,env(safe-area-inset-top)) max(32px,env(safe-area-inset-right)) 0 max(32px,env(safe-area-inset-left));display:flex;align-items:center;justify-content:space-between;gap:10px;z-index:2}
+h1{font:normal clamp(26px,3.3vw,40px)/1.15 Georgia,"Times New Roman",serif;letter-spacing:-.04em}
+header p, footer p{color:var(--quiet);font-size:13px;line-height:1.3;margin-top:6px}
+main{min-height:0;flex:1;position:relative;display:grid;place-items:center}
+main canvas, main img{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+main canvas{touch-action:none;outline-offset:-4px;cursor:grab}
+main canvas:active{cursor:grabbing}
+body[data-view=lounge] canvas{clip-path:inset(13px clamp(8px,2.05vw,32px) round 16px)}
+@media(max-height:530px){body[data-view=lounge] canvas{clip-path:none}}
+.touch{display:none}
+@media(pointer:coarse),(max-width:580px){.desktop{display:none}.touch{display:inline}}
+.tools,nav{display:inline-flex;align-items:center;gap:2px;padding:4px;border-radius:28px;background:var(--paper);border:1px solid var(--edge);box-shadow:0 3px 12px #1e271c08}
+button{appearance:none;display:grid;place-items:center;min-width:40px;min-height:40px;border-radius:22px;padding:0;color:inherit;font-size:14px;font-weight:500;letter-spacing:-.015em;line-height:1;background:transparent;border:0;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+button:focus-visible,canvas:focus-visible{outline:2px solid #7e9480}
+@media(hover:hover){button:hover{background-color:#eeeee6}}
+button[aria-pressed=true]{color:#fffffa;background:#314b3e}
+nav button{padding:0 19px}
+footer{text-align:center;z-index:2;padding:0 max(12px,env(safe-area-inset-right)) max(21px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+footer p{font-size:12px;margin-top:12px}
+#message{margin:0}
+body:not(.live) nav,body:not(.live) .tools,body:not(.live) canvas,body:not(.live) #hint,.live #message,.live img{display:none}
+@media(max-width:580px){
+ header{padding: max(19px,env(safe-area-inset-top)) 15px 0;align-items:flex-start}
+ h1{font-size:25px}
+ header p{font-size:12px;max-width:175px}
+ .tools{gap:0;padding:2px}
+ .tools button{min-width:36px;min-height:38px}
+ nav button{font-size:13px;padding:0 15px;min-height:40px}
+ footer{padding-bottom:max(17px,env(safe-area-inset-bottom))}
+}
+@media(max-height:530px) and (orientation:landscape){
+ header,footer{position:absolute;inset:9px max(12px,env(safe-area-inset-right)) auto max(12px,env(safe-area-inset-left));padding:0;pointer-events:none}
+ nav,.tools{pointer-events:auto;padding:2px}
+ h1{font-size:23px}
+ header p, footer #hint{display:none}
+ header h1{padding:4px 9px;border-radius:5px;background:#f6f4efcf}
+ footer{top:auto;bottom:max(6px,env(safe-area-inset-bottom))}
+ button, nav button{min-height:34px;min-width:34px;font-size:13px}
+}
+#visual,#visualhint{display:none}
+body[data-view=visual] #visual{display:block;cursor:zoom-in;max-width:100%;object-fit:contain;padding:12px 2vw}
+body[data-view=visual] #visualhint{display:block}
+body[data-view=visual] #hint, body[data-view=visual] canvas{display:none}
+body[data-view=visual] #in, body[data-view=visual] #out{display:none}
+#photoDialog{border:0;padding:0;margin:auto;background:#201f1b;max-width:100vw;max-height:100dvh;overflow:auto}
+#photoDialog::backdrop{background:#201f1bf5}
+#photoDialog img{display:block;width:max(100vw, 135vh);max-width:1800px;cursor:zoom-out}
+#photoDialog button{position:fixed;right:15px;top:15px;padding:8px 15px;background:#fff}
+@media(max-width:580px){nav button{padding:0 clamp(6px,2vw,12px);font-size:13px}header p{max-width:195px}}
+@media(max-width:355px){nav button{font-size:12px;padding:0 6px}h1{font-size:21px}}
+header p span{display:inline-block}
+header p span+span:before{content:"·";margin:0 9px}
+#dimensions{display:none;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:hidden}
+#dimensions path{stroke:#435d4c;stroke-width:1.2;fill:none;stroke-linecap:round}
+#dimensions text{fill:#263e32;font-size:14px;font-weight:600;letter-spacing:.2px;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:#f6f4ef;stroke-width:10px;stroke-linejoin:round}
+#planpanel,#planhint{display:none}
+body.live[data-view=plan] #dimensions,body.live[data-view=plan] #planhint{display:block}
+body[data-view=plan] #hint{display:none}
+body.live[data-view=plan] #planpanel{display:flex;justify-content:center;align-items:center;gap:25px;z-index:2;padding:7px 13px 15px;color:#2b3a31}
+#planpanel .adjust{width:210px;display:flex;flex-direction:column;align-items:stretch;gap:2px}
+#planpanel .ends,#planpanel .label{display:flex;justify-content:space-between;align-items:center}
+#planpanel .ends{color:var(--quiet);font-size:11px}
+#planpanel .label{font-size:13px;font-weight:600;gap:10px}
+#planpanel input{width:100%;margin:0;accent-color:#314b3e;cursor:ew-resize;height:22px}
+#planpanel .reading{font-size:12px;line-height:1.3}
+#gap{font:normal 26px/1.2 Georgia,serif;letter-spacing:-.04em;display:block}
+#defaultTable{background:#fffefa;border:1px solid #d9ddd4;padding:0 14px;font-size:13px;min-height:36px}
+#defaultTable:disabled{opacity:.6;cursor:default}
+#offset{font-size:12px;font-weight:400;font-variant-numeric:tabular-nums}
+@media(max-width:740px){
+ header p span{display:block}header p span+span:before{content:none}
+ body.live[data-view=plan] #planpanel{gap:15px;padding:5px 12px 13px}
+ #planpanel .adjust{width:min(205px,51vw)}
+ #planpanel .reading{width:130px}
+ #planpanel .label{font-size:12px}
+ #defaultTable{padding:0 10px;font-size:12px;min-height:33px}
+}
+@media(max-width:490px){
+ body.live[data-view=plan] #planpanel{display:grid;grid-template-columns:minmax(0,1fr) max-content;gap:7px 16px;justify-content:stretch;padding:5px 21px 16px}
+ #planpanel .adjust{width:auto;grid-column:1/-1}
+ #planpanel .reading{width:auto;display:flex;gap:6px;align-items:center;font-size:12px}
+ #gap{font-size:22px}
+ #dimensions text{font-size:13px}
+}
+@media(max-width:355px){
+ header p{font-size:11px}
+ body.live[data-view=plan] #planpanel{padding:4px 13px 10px;gap:5px}
+ #gap{font-size:19px}
+ #planpanel .reading{font-size:11px}
+}
+@media(max-height:530px) and (orientation:landscape){
+ body.live[data-view=plan] #planpanel{position:absolute;right:max(14px,env(safe-area-inset-right));top:50%;transform:translateY(-50%);flex-direction:column;gap:10px;padding:0;align-items:flex-start;width:168px}
+ body.live[data-view=plan] main{margin-right:176px}
+ #planpanel .adjust{width:100%}
+ #planpanel .label{font-size:12px}
+ #planhint{display:none!important}
+}
+#planpanel .reading{width:auto;display:grid;align-items:center;grid-template-columns:auto 84px;gap:0 12px}
+#planpanel .reading output{font:normal 20px/1.24 Georgia,serif;letter-spacing:-.04em;text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:740px){#planpanel .reading{grid-template-columns:auto 64px;gap:0 6px}#planpanel .reading output{font-size:16px}#planpanel .reading span{white-space:nowrap}#planpanel .reading{font-size:11px}#planpanel .adjust{width:min(193px,46vw)}}
+@media(max-width:490px){#planpanel .adjust{width:auto}#planpanel .reading{grid-template-columns:auto max-content}#planpanel .reading output{font-size:17px}#planpanel .reading{font-size:12px}}
+@media(max-width:355px){#planpanel .reading{font-size:11px}#planpanel .reading output{font-size:15px}}
+#swap{margin:6px auto 0;color:#314b3e;border-bottom:1px solid #a6b2a6;font-weight:600;font-size:13px;min-height:28px;border-radius:0}
+#which{margin-top:5px}
+@media(max-height:530px) and (orientation:landscape){body[data-view=visual] #visualhint{position:absolute;bottom:0;left:3px;pointer-events:auto;background:#faf9f4;border-radius:5px;padding:1px 11px}#which{display:none}#swap{margin:0;border:none}}
+header .back{display:flex;align-items:center;gap:6px;min-height:40px;text-decoration:none;color:#274332;font-size:.925rem;padding-right:14px;border-right:1px solid #c5cbc6;margin-right:7px}header>div:first-of-type{flex:1}
+header .back:hover{text-decoration:underline}
+body{background:#f8f7f4}
+#message,.label,footer p,#planpanel .ends, #planpanel .reading{font-size:.875rem}
+@media(max-width:750px){
+header{flex-wrap:wrap;padding-top:max(12px,env(safe-area-inset-top));gap:4px 8px}
+header .back{border:0;margin:0;padding-right:0;font-size:.875rem}
+header>div:first-of-type{order:3;flex-basis:100%;display:flex;flex-direction:column}
+header>div:first-of-type h1{font-size:1.45rem}
+header p{display:flex;flex-wrap:wrap;gap:3px 12px;max-width:none;font-size:.8rem}
+header p span:last-child {display:none}
+header .tools{margin-left:auto}
+#planpanel .ends,#planpanel .reading,footer p{font-size:.8rem}
+}
+@media(max-height:530px) and (orientation:landscape){header .back{pointer-events:all;background:#faf9f4;padding:4px 7px}header>div:first-of-type{display:none}}
+@media(max-width:390px){#planpanel .reading,footer p{font-size:.75rem}}
+</style>
+</head>
+<body>
+<header><a class="back" href="./" aria-label="Return to the kitchen render"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h16v16H4ZM4 16l5-5 4 4 3-3 4 4"/><circle cx="15" cy="8" r="1"/></svg>Home</a>
+<div><h1>Kitchen &amp; lounge</h1><p><span>Kitchen interior 4.77 × 2.91 m</span><span>Table 1.80 × 0.90 m</span><span>Lounge dimensions estimated</span></p></div>
+<div role="group" aria-label="Model controls" class="tools">
+<button id="out" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+<button id="in" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M5 12h14m-7-7v14"/></svg></button>
+<button id="reset" title="Reset view" aria-label="Reset view"><svg viewBox="0 0 24 24"><path d="M4 5v6h6"/><path d="M4.4 10a8 8 0 1 1 1.7 7.5"/></svg></button>
+</div>
+</header>
+<main>
+<img id="still" alt="Concept render of the proposed open-plan kitchen and lounge" src="./overview.jpg">
+<canvas tabindex="0" aria-label="Interactive 3D model of the kitchen and lounge" aria-describedby="hint"></canvas>
+<img id="visual" role="button" tabindex="0" alt="Enlarge the illustrative view from the lounge with the dining table, oak floor and cream cabinets" src="./proposed.png" data-model="./perspective.jpg">
+<svg id="dimensions" aria-label="The kitchen is 4.77 metres wide and 2.91 metres deep internally" xmlns="http://www.w3.org/2000/svg">
+<path id="widthLine"/><text id="widthText">4.77 m</text>
+<path id="depthLine"/><text id="depthText">2.91 m</text>
+</svg>
+</main>
+<section id="planpanel" aria-label="Try a different table position in the plan">
+<div class="adjust">
+<div class="label"><label for="tablePosition">Move table and chairs</label><output id="offset" for="tablePosition">0 cm</output></div>
+<input type="range" id="tablePosition" min="-30" max="30" step="5" value="0" aria-label="Shift table and chairs by centimetres in the floor plan" aria-describedby="planhint">
+<div class="ends"><span>Towards lounge</span><span>Towards kitchen</span></div>
+</div>
+<div class="reading"><span>Chair to worktop</span><output id="gap" for="tablePosition"></output><span>Into lounge</span><output id="over" for="tablePosition"></output></div>
+<button id="defaultTable">Reset table</button>
+</section>
+<dialog id="photoDialog" aria-label="Illustrative view from the lounge"><button id="closePhoto">Close</button><img id="fullPhoto" alt="Proposed kitchen from the lounge"></dialog>
+<footer>
+<nav aria-label="Choose a view">
+<button data-view="overview" aria-pressed="true">Overview</button>
+<button data-view="plan" aria-pressed="false">Floor plan</button>
+<button data-view="lounge" aria-pressed="false">From lounge</button>
+<button data-view="visual" aria-pressed="false">Render</button>
+</nav><div id="visualhint"><button id="swap" type="button">Show the 3D model render</button><p id="which">Illustrative finishes. Tap the image to enlarge.</p></div>
+<p id="planhint">Table moves in plan only. Chair sizes are estimated.</p>
+<p id="hint"><span class="desktop">Drag to rotate · Scroll to zoom · Shift + drag to pan</span><span class="touch">Drag to rotate · Pinch to zoom · Two fingers to pan</span></p>
+<p id="message" role="status">Loading the 3D model…</p>
+<noscript><p>This browser is displaying a still preview. Open the file in a browser with JavaScript and WebGL enabled to rotate the model.</p></noscript>
+</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),canvas=document.querySelector('canvas'),frame=document.querySelector('main'),buttons=Array.from(document.querySelectorAll('nav button'));
+const cfg={"groups": [235308, 1008, 1008, 12240, 52632, 6, 12, 56604, 0, 0, 0, 0, 0, 0, 0, 0], "verts": 130827, "dims": [208, 116, 268], "origin": [-0.20000000298023224, -0.15000000596046448, -3.125], "spacing": 0.025, "back": 1.4997464482672178, "front": 0.29908384541164956};
+const VERT=`#version 300 es
+precision highp float;
+layout(location=0) in vec3 pos;
+layout(location=1) in vec3 normal;
+layout(location=2) in vec3 color;
+layout(location=3) in vec4 param;
+uniform vec3 center, rightAxis, upAxis, backAxis;
+uniform vec4 lens;
+uniform vec2 offset;
+uniform float displacement;
+out vec3 P;
+out vec3 N;
+out vec3 C;
+out vec4 M;
+void main(){
+    P=pos*(1.0/3200.0);P.z-=displacement;N=normal;C=color;M=param;
+    vec3 v=P-center;
+    float dep=lens.x-dot(v,backAxis);
+    float w=mix(1.,dep/lens.x,lens.z);
+    vec2 screen=vec2(dot(v,rightAxis)/lens.w,dot(v,upAxis))/lens.y;
+    float wn=mix(1.,0.025/lens.x,lens.z);
+    float wf=mix(1.,65./lens.x,lens.z);
+    gl_Position=vec4(screen+offset*w,mix(-wn,wf,(dep-.025)/64.975),w);
+}`;
+const FRAG=`#version 300 es
+precision highp float;
+precision highp sampler3D;
+in vec3 P;
+in vec3 N;
+in vec3 C;
+in vec4 M;
+uniform vec3 eye,origin,invSpan;
+uniform sampler3D field, furniture;
+uniform float shift;
+out vec4 frag;
+float df(vec3 loc){
+    vec3 t=(loc-origin)*invSpan;
+    if(any(lessThan(t,vec3(0)))||any(greaterThan(t,vec3(1))))return 2.;
+    float room=texture(field,t).r;
+    t.z+=shift*invSpan.z;
+    float dining=texture(furniture,t).r;
+    return min(room,dining)*(255./160.);
+}
+float openness(vec3 p, vec3 dir,float len){
+    return min(1.,(df(p+dir*len)+.010)/len);
+}
+float hash(vec2 p){
+    vec3 a=fract(p.xyx*.1031);
+    a+=dot(a,a.yzx+33.33);
+    return fract((a.x+a.y)*a.z);
+}
+float valueNoise(vec2 p){
+    vec2 i=floor(p),t=fract(p);
+    t=t*t*(3.-2.*t);
+    return mix(mix(hash(i),hash(i+vec2(1,0)),t.x),mix(hash(i+vec2(0,1)),hash(i+1.),t.x),t.y);
+}
+void main(){
+    int kind=int(round(M.z*255.));
+    if(kind==251){
+        vec3 sky=mix(vec3(.965,.968,.951),vec3(.796,.865,.903),smoothstep(1.2,2.15,P.y));
+        float foliage=.86+.17*valueNoise(P.xy*3.)+.07*valueNoise(P.xy*9.);
+        vec3 green=mix(vec3(.69,.742,.607),vec3(.848,.873,.774),valueNoise(P.xy*vec2(3.,6.)));
+        sky=mix(green,sky,smoothstep(foliage-.12,foliage+.44,P.y));
+        frag=vec4(mix(sky,vec3(.921,.907,.86),1.-smoothstep(.1,.48,P.y)),1.);
+        return;
+    }
+    vec3 n=normalize(N),view=normalize(eye-P);
+    if(dot(n,view)<0.)n=-n;
+    float metal=M.x,rough=M.y;
+    float ambient=.24*openness(P,n,.058)+.23*openness(P,n,.125)+.21*openness(P,n,.246)
+        +.20*openness(P,n,.48)+.12*openness(P,n,1.00);
+    float ao=.25+.75*smoothstep(.0,1.02,ambient);
+    vec3 key=normalize(vec3(-.65,1.0,-.43));
+    vec3 fill=normalize(vec3(.36,.56,.88));
+    float sun=max(dot(n,key),0.);
+    float visibility=1.;
+    if(sun>.01){
+        vec3 from=P+n*.027;
+        for(int j=0;j<7;j++){
+            float t=.056*exp2(float(j)*.83);
+            float dst=df(from+key*t);
+            visibility=min(visibility,(dst+.015)*1.8/t);
+        }
+    }
+    float f=max(dot(n,fill),0.);
+    vec3 diffuse=mix(vec3(.42,.37,.32),vec3(.58,.63,.68),n.y*.5+.5)
+        +vec3(.45,.42,.37)*sun*(.19+.81*visibility)+vec3(.25,.23,.215)*f
+        +vec3(.09,.084,.079)*max(n.x,0.);
+    vec3 base=pow(C,vec3(2.2));
+    if(kind==252||kind==253){
+        vec2 uv=kind==252?P.xz:P.zx+P.y*vec2(1.,.27);
+        float bend=valueNoise(uv*vec2(3.,2.));
+        vec2 src=uv*vec2(86.,3.7)+vec2(2.8*bend,0.);
+        float g=valueNoise(src)*.65+valueNoise(src*vec2(1.9,1.7))*.35;
+        base*=1.+(g-.5)*.24;
+    }else if(kind==254){
+        base*=.964+.072*hash(floor(gl_FragCoord.xy));
+    }
+    float fres=pow(1.-max(0.,dot(n,view)),4.);
+    float power=mix(170.,7.,rough);
+    float glint=pow(max(0.,dot(n,normalize(key+view))),power)*visibility+
+        .64*pow(max(0.,dot(n,normalize(fill+view))),power);
+    vec3 reflected=reflect(-view,n);
+    float sky=.23+.63*smoothstep(-.35,.65,reflected.y);
+    vec3 spec=mix(vec3(.039),base,metal);
+    vec3 light=base*diffuse*(1.-.58*metal)+spec*(.68*glint+.75*sky*metal)
+        +(.06+.21*metal)*fres*(1.-.8*rough);
+    light*=ao;
+    if(kind<240)light=mix(light,base*1.32,min(1.,M.z/.77));
+    if(kind==250)light=base*(.57+.18*smoothstep(-2.9,2.91,-P.z))*ao;
+    vec3 rgb=pow(max(light,vec3(.00001)),vec3(1./2.2));
+    frag=vec4(rgb,M.w);
+}`;
+const add=(p,q,s=1)=>p.map((v,i)=>v+q[i]*s),dot=(p,q)=>p.reduce((s,v,i)=>s+v*q[i],0),limit=(v,a,b)=>Math.min(b,Math.max(a,v));
+const corners=[[3.87,-2.02,3.36],[4.84,-2.02,3.36]];
+for(const x of [-.13,4.90])for(const z of [-3.05,0,3.36])for(const y of [-.18,z>0?1.02:2.54])corners.push([x,y,z]);
+function basis(c){
+    const a=Math.cos(c.yaw),b=Math.sin(c.yaw),h=Math.sin(c.pitch),k=Math.cos(c.pitch);
+    return [[a,0,-b],[-h*b,k,-h*a],[k*b,h,k*a]];
+}
+let gl,render,current,mode='overview',pending=0,idle=0,transition=0;
+function dimensions(c){
+    const svg=$('dimensions'),w=frame.clientWidth,h=frame.clientHeight;
+    if(mode!=='plan'||c.pitch<1.57075||c.projection>.0001){svg.style.visibility='hidden';return}
+    svg.style.visibility='visible';
+    const step=h/(2*c.half),x=w*(1+c.dx)/2-c.center[0]*step,y=h*(1-c.dy)/2-(2.91+c.center[2])*step;
+    const endX=x+4.77*step,endY=y+2.91*step,dy=y-.14*step-20,dx=x-.13*step-20;
+    $('widthLine').setAttribute('d',`M${x},${y-.14*step-3}V${dy-7}M${endX},${y-.14*step-3}V${dy-7}M${x-4},${dy}H${endX+4}M${x-4},${dy+4}l8,-8M${endX-4},${dy+4}l8,-8`);
+    $('depthLine').setAttribute('d',`M${x-.13*step-3},${y}H${dx-7}M${x-.13*step-3},${endY}H${dx-7}M${dx},${y-4}V${endY+4}M${dx-4},${y+4}l8,-8M${dx-4},${endY+4}l8,-8`);
+    $('widthText').setAttribute('transform',`translate(${(x+endX)/2} ${dy})`);
+    $('depthText').setAttribute('transform',`translate(${dx} ${(y+endY)/2}) rotate(-90)`);
+}
+function updateDining(){
+    const n=Number($('tablePosition').value);
+    $('offset').textContent=(n>0?'+':'')+n+' cm';
+    $('tablePosition').setAttribute('aria-valuetext',n===0?'Original position':Math.abs(n)+' centimetres towards the '+(n<0?'lounge':'kitchen'));
+    $('gap').textContent='≈ '+Math.round((2.27-cfg.back)*100-n)+' cm';
+    $('over').textContent='≈ '+Math.max(0,Math.round(cfg.front*100-n))+' cm';
+    $('defaultTable').disabled=n===0;
+    draw(true);
+}
+function preset(name){
+    const ratio=frame.clientWidth/frame.clientHeight;
+    if(name==='lounge'){
+        const center=[2.405,1.145,-.70],dist=3.73;
+        return {center,yaw:-.023,pitch:.089,dist,half:dist*limit(.813/ratio,.41,.92),projection:1,dx:0,dy:0};
+    }
+    const plan=name==='plan',land=innerHeight<=530&&innerWidth>innerHeight;
+    if(plan){
+        const w=frame.clientWidth,h=frame.clientHeight;
+        const unit=Math.max(1,Math.min((w-56)/5.03,(h-(land?115:56))/6.41));
+        return {center:[2.385,.89,.155],yaw:0,pitch:Math.PI/2,projection:0,dist:12,half:h/(2*unit),dx:30/w,dy:-(land?8:30)/h};
+    }
+    const c={center:[2.385,.89,.155],yaw:plan?0:.082,pitch:plan?Math.PI/2:.685,projection:plan?0:1};
+    const [r,u,b]=basis(c),coords=corners.map(p=>[r,u,b].map(a=>dot(a,add(p,c.center,-1))));
+    const marginY=land?.79:.945;
+    let low=4,high=90;
+    for(let i=0;i<24;i++){
+        c.dist=(low+high)/2;
+        c.half=.336*c.dist;
+        let x0=99,x1=-99,y0=99,y1=-99;
+        for(const [x,y,z] of coords){
+            let f=(1-c.projection*z/c.dist)*c.half;
+            if(f<=0){x0=-100;break}
+            x0=Math.min(x0,x/f/ratio); x1=Math.max(x1,x/f/ratio);
+            y0=Math.min(y0,y/f); y1=Math.max(y1,y/f);
+        }
+        c.dx=-(x0+x1)/2;c.dy=-(y0+y1)/2+(land?.035:0);
+        if(x1-x0>1.915||y1-y0>marginY*2)low=c.dist;else high=c.dist;
+    }
+    return c;
+}
+function draw(moving=false){
+    if(!render||!current||mode==="visual")return;
+    cancelAnimationFrame(pending);
+    pending=requestAnimationFrame(()=>{
+        const scale=Math.min(moving?1:Math.max(1.5,devicePixelRatio||1),Math.sqrt((moving?(gl?470000:290000):(gl?2450000:1490000))/Math.max(frame.clientWidth*frame.clientHeight,1)));
+        const w=Math.max(1,Math.round(frame.clientWidth*scale)),h=Math.max(1,Math.round(frame.clientHeight*scale));
+        if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
+        render(current,w,h);dimensions(current);
+    });
+    clearTimeout(idle);if(moving)idle=setTimeout(()=>draw(),150);
+}
+function select(name,animate=true){
+    cancelAnimationFrame(transition);
+    mode=name;document.body.dataset.view=name;buttons.forEach(b=>b.setAttribute('aria-pressed',String(name===b.dataset.view)));
+    if(name==='visual')return;
+    const next=preset(name);
+    if(!gl||!current||!animate||matchMedia('(prefers-reduced-motion:reduce)').matches){current=next;draw();return}
+    const old=current,begin=performance.now();
+    const yaw=old.yaw+Math.atan2(Math.sin(next.yaw-old.yaw),Math.cos(next.yaw-old.yaw));
+    function step(time){
+        const t=limit((time-begin)/370,0,1),a=t*t*(3-2*t);
+        current={center:old.center.map((v,i)=>v+(next.center[i]-v)*a)};
+        for(const k of ['pitch','dist','half','projection','dx','dy'])current[k]=old[k]+(next[k]-old[k])*a;
+        current.yaw=old.yaw+(yaw-old.yaw)*a;
+        if(t<1){draw(true);transition=requestAnimationFrame(step)}else{current=next;draw()}
+    }
+    transition=requestAnimationFrame(step);
+}
+function edit(){cancelAnimationFrame(transition);if(mode==='plan'&&current.projection>.0001)current=preset('plan')}
+function zoom(factor){
+    edit();
+    let c=current;
+    c.half=limit(c.half*factor,.34,24);
+    draw(true);
+}
+function orbit(x,y){
+    if(mode==='plan')return pan(x,y);
+    edit();let c=current;
+    c.yaw-=x*.007;
+    c.pitch=limit(c.pitch+y*.006,.037,Math.PI/2);
+    c.dx*=.976;c.dy*=.976;
+    draw(true);
+}
+function pan(x,y){
+    edit();let c=current,[r,u]=basis(c),unit=2*c.half/frame.clientHeight;
+    c.center=add(add(c.center,r,-x*unit),u,y*unit);
+    c.center=c.center.map((v,i)=>limit(v,[-.2,-.5,-3.05][i],[5.01,3,3.3][i]));
+    draw(true);
+}
+function controls(){
+    const pts=new Map();
+    const seePhoto=()=>{$('fullPhoto').src=$('visual').src;$('photoDialog').showModal();$('photoDialog').scrollLeft=($('photoDialog').scrollWidth-$('photoDialog').clientWidth)/2;};
+    const image=$('visual'),concept=image.src;
+    let exact=false;
+    $('swap').onclick=()=>{
+        exact=!exact;
+        image.src=exact?image.dataset.model:concept;
+        $('swap').textContent=exact?'Show the illustrated finishes':'Show the 3D model render';
+        $('which').textContent=exact?'Rendered directly from the model. Tap to enlarge.':'Illustrative finishes. Tap the image to enlarge.';
+    };
+    $('visual').onclick=seePhoto;
+    $('visual').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();seePhoto()}};
+    $('closePhoto').onclick=$('fullPhoto').onclick=()=>$('photoDialog').close();
+    buttons.forEach(b=>b.onclick=()=>select(b.dataset.view));
+    $('in').onclick=()=>zoom(.8);$('out').onclick=()=>zoom(1.25);$('reset').onclick=()=>{$('tablePosition').value=0;updateDining();select('overview')};
+    $('tablePosition').oninput=updateDining;
+    $('defaultTable').onclick=()=>{$('tablePosition').value=0;updateDining()};
+    updateDining();
+    canvas.oncontextmenu=e=>e.preventDefault();
+    canvas.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(limit(e.deltaY*(e.deltaMode?18:1)*.00145,-.2,.2)))},{passive:false});
+    canvas.onpointerdown=e=>{edit();canvas.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY])};
+    canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>pts.delete(e.pointerId);
+    canvas.onpointermove=e=>{
+        if(!pts.has(e.pointerId))return;
+        let [a,b]=pts.get(e.pointerId),x=e.clientX,y=e.clientY;pts.set(e.pointerId,[x,y]);
+        if(pts.size===2){
+            const [m,n]=Array.from(pts.entries()).find(([i])=>i!==e.pointerId)[1];
+            const h=Math.hypot(x-m,y-n),g=Math.hypot(a-m,b-n);
+            if(h>4&&g>4)zoom(g/h);
+            pan((x-a)/2,(y-b)/2);
+        }else if(e.shiftKey||e.buttons===2||e.buttons===4)pan(x-a,y-b);
+        else orbit(x-a,y-b);
+    };
+    canvas.ondblclick=()=>select(mode);
+    canvas.onkeydown=e=>{
+        const action={ArrowLeft:()=>orbit(12,0),ArrowRight:()=>orbit(-12,0),ArrowUp:()=>orbit(0,12),ArrowDown:()=>orbit(0,-12),'+':()=>zoom(.83),'=':()=>zoom(.83),'-':()=>zoom(1.2),'Home':()=>select('overview')};
+        if(action[e.key]){e.preventDefault();action[e.key]()}
+    };
+    let oldw=frame.clientWidth,oldh=frame.clientHeight;
+    new ResizeObserver(()=>{if(oldw!==frame.clientWidth||oldh!==frame.clientHeight){oldw=frame.clientWidth;oldh=frame.clientHeight;select(mode,false)}}).observe(frame);
+}
+// Render the same mesh without GPU acceleration when WebGL is unavailable.
+function software(vertices,indices) {
+    const ctx=canvas.getContext('2d',{alpha:true});
+    if(!ctx)throw new Error('Canvas 2D is unavailable');
+    const shorts=new Int16Array(vertices.buffer),normals=new Int8Array(vertices.buffer);
+    const triangles=new Uint32Array(indices.buffer),n=cfg.verts;
+    const X=new Float32Array(n),Y=new Float32Array(n),Z=new Float32Array(n);
+    const x=new Float32Array(n+4),y=new Float32Array(n+4),d=new Float32Array(n+4);
+    const u=new Float32Array(n+4),v=new Float32Array(n+4),q=new Float32Array(n+4);
+    const rgb=new Uint32Array(n),moving=new Uint8Array(n);
+    for(let i=0;i<n;i++){
+        const j=16*i;
+        X[i]=shorts[i*8]/3200;Y[i]=shorts[i*8+1]/3200;Z[i]=shorts[i*8+2]/3200;
+        const nx=normals[j+6]/127,ny=normals[j+7]/127,nz=normals[j+8]/127;
+        const kind=vertices[j+14];
+        let l=.78+.105*ny+.23*Math.max(0,-.44*nx+.78*ny-.43*nz)+.135*Math.max(0,.76*nz+.45*nx+.36*ny);
+        if(kind>0&&kind<240)l=1.13;
+        if(kind===250)l=.88;
+        const light=k=>Math.min(255,Math.round(vertices[j+k]*l));
+        rgb[i]=0xff000000|(light(11)<<16)|(light(10)<<8)|light(9);
+    }
+    for(let j=triangles.length-cfg.groups[7];j<triangles.length;j++)moving[triangles[j]]=1;
+    let pixels,depth,colour,W,H,ox,oy,scale,camera;
+    const near=.035;
+    function project(i){
+        const weight=1+camera.projection*(d[i]/camera.dist-1);
+        u[i]=ox+x[i]*scale/weight;v[i]=oy-y[i]*scale/weight;q[i]=(80-d[i])/weight;
+    }
+    function triangle(a,b,c,tint) {
+        const ax=u[a],ay=v[a],bx=u[b],by=v[b],cx=u[c],cy=v[c];
+        const xl=Math.max(0,Math.ceil(Math.min(ax,bx,cx))),xr=Math.min(W-1,Math.floor(Math.max(ax,bx,cx)));
+        const yt=Math.max(0,Math.ceil(Math.min(ay,by,cy))),yb=Math.min(H-1,Math.floor(Math.max(ay,by,cy)));
+        if(xl>xr||yt>yb)return;
+        const area=(bx-ax)*(cy-ay)-(by-ay)*(cx-ax);
+        if(Math.abs(area)<.00001)return;
+        const sx=(cy-ay)/area,sy=(ax-cx)/area,tx=(ay-by)/area,ty=(bx-ax)/area;
+        const za=q[a],zb=q[b]-za,zc=q[c]-za;
+        for(let py=yt;py<=yb;py++){
+            let s=(xl-ax)*sx+(py-ay)*sy,t=(xl-ax)*tx+(py-ay)*ty,idx=py*W+xl;
+            for(let px=xl;px<=xr;px++,s+=sx,t+=tx,idx++){
+                if(s<-.000001||t<-.000001||s+t>1.000001)continue;
+                const z=za+zb*s+zc*t;
+                if(z>depth[idx]){depth[idx]=z;colour[idx]=tint}
+            }
+        }
+    }
+    // Clip large faces which cross the eye plane, particularly the room walls.
+    function clipped(a,b,c,tint){
+        const out=[];
+        for(const [i,j] of [[a,b],[b,c],[c,a]]){
+            if(d[i]>=near)out.push(i);
+            if((d[i]>=near)!==(d[j]>=near)){
+                const k=n+out.length,t=(near-d[i])/(d[j]-d[i]);
+                x[k]=x[i]+t*(x[j]-x[i]);y[k]=y[i]+t*(y[j]-y[i]);d[k]=near;
+                project(k);out.push(k);
+            }
+        }
+        for(let i=2;i<out.length;i++)triangle(out[0],out[i-1],out[i],tint);
+    }
+    render=(c,w,h)=>{
+        camera=c;
+        if(W!==w||H!==h){
+            W=w;H=h;pixels=ctx.createImageData(w,h);
+            colour=new Uint32Array(pixels.data.buffer);depth=new Float32Array(w*h);
+        }
+        colour.fill(0);depth.fill(0);
+        const [r,up,back]=basis(c),eye=add(c.center,back,c.dist),e=add(c.center,back,Math.min(c.dist,12));
+        const low=eye[1]<2.44&&eye[0]>0&&eye[0]<4.77&&eye[2]>-2.91&&eye[2]<3.34;
+        const show=[true,e[0]>=-.06,e[0]<=4.83,e[2]>=-2.97,c.pitch<1.527,low,e[2]>=-2.97,true];
+        const shift=mode==='plan'?Number($('tablePosition').value)/100:0;
+        scale=h/(2*c.half);ox=(1+c.dx)*w*.5-.5;oy=(1-c.dy)*h*.5-.5;
+        for(let i=0;i<n;i++){
+            const a=X[i]-c.center[0],b=Y[i]-c.center[1],p=Z[i]-c.center[2]-shift*moving[i];
+            x[i]=a*r[0]+b*r[1]+p*r[2];y[i]=a*up[0]+b*up[1]+p*up[2];
+            d[i]=c.dist-(a*back[0]+b*back[1]+p*back[2]);
+            if(d[i]>=near)project(i);
+        }
+        let first=0;
+        for(let group=0;group<8;group++){
+            const end=first+cfg.groups[group];
+            if(show[group])for(let j=first;j<end;j+=3){
+                const a=triangles[j],b=triangles[j+1],k=triangles[j+2];
+                if(Math.min(d[a],d[b],d[k])>=near)triangle(a,b,k,rgb[a]);
+                else if(Math.max(d[a],d[b],d[k])>=near)clipped(a,b,k,rgb[a]);
+            }
+            first=end;
+        }
+        // Gentle contact shading where foreground objects meet lower surfaces.
+        const distances=[1,-1,W,-W,3+3*W,3-3*W,-3+3*W,-3-3*W,8,-8,8*W,-8*W];
+        const buf=pixels.data,threshold=(1+c.projection*(80/c.dist-1))*.033;
+        for(let j=8*W;j<depth.length-8*W;j++){
+            const z=depth[j];if(!z)continue;
+            let occlusion=0;
+            for(let k=0;k<12;k++){
+                const diff=(depth[j+distances[k]]-z)/threshold;
+                if(diff>1&&diff<55)occlusion+=1-diff/55;
+            }
+            if(occlusion>0){
+                const f=1-.052*occlusion;
+                buf[4*j]*=f;buf[4*j+1]*=f;buf[4*j+2]*=f;
+            }
+        }
+        ctx.putImageData(pixels,0,0);
+    };
+}
+
+async function launch(){
+    gl=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:false,powerPreference:'high-performance'});
+    const res=await fetch('./scene.bin'); if(!res.ok)throw new Error('Model unavailable');const gz=new Uint8Array(await res.arrayBuffer());
+    
+    const decoded=gz[0]===31&&gz[1]===139 ? new Uint8Array(await new Response(new Blob([gz]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()) : gz;
+    const nIndex=cfg.groups.reduce((s,x)=>s+x,0);
+    let at=0;
+    function unpack(w,h){
+        const ar=new Uint8Array(w*h);
+        for(let i=0;i<w;i++)for(let j=0;j<h;j++)ar[j*w+i]=decoded[at++];
+        return ar;
+    }
+
+    const volume=cfg.dims[0]*cfg.dims[1]*cfg.dims[2];
+    if(decoded.length!==cfg.verts*16+nIndex*4+volume*2)throw new Error('Incomplete 3D model');
+    const vertices=unpack(16,cfg.verts),indices=unpack(4,nIndex);
+    if(!gl){
+        software(vertices,indices);
+        activate();return;
+    }
+
+    function shader(type,code){
+        const s=gl.createShader(type);gl.shaderSource(s,code);gl.compileShader(s);
+        if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw new Error(gl.getShaderInfoLog(s));
+        return s;
+    }
+    const prog=gl.createProgram();
+    gl.attachShader(prog,shader(gl.VERTEX_SHADER,VERT));gl.attachShader(prog,shader(gl.FRAGMENT_SHADER,FRAG));gl.linkProgram(prog);
+    if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw new Error(gl.getProgramInfoLog(prog));
+    gl.useProgram(prog);
+    const uniform=n=>gl.getUniformLocation(prog,n),[ctr,R,U,B,lens,off,E]=['center','rightAxis','upAxis','backAxis','lens','offset','eye'].map(uniform);
+    gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,vertices,gl.STATIC_DRAW);
+    gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,indices,gl.STATIC_DRAW);
+    const attr=(i,n,type,offset)=>{gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,n,type,i>0,16,offset)};
+    attr(0,3,gl.SHORT,0);attr(1,3,gl.BYTE,6);attr(2,3,gl.UNSIGNED_BYTE,9);attr(3,4,gl.UNSIGNED_BYTE,12);
+    for(let i=0;i<2;i++){
+    const tex=gl.createTexture();gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_3D,tex);
+    gl.pixelStorei(gl.UNPACK_ALIGNMENT,1);
+    gl.texImage3D(gl.TEXTURE_3D,0,gl.R8,...cfg.dims,0,gl.RED,gl.UNSIGNED_BYTE,decoded.subarray(at,at+volume));at+=volume;
+    for(const p of [gl.TEXTURE_WRAP_R,gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_3D,p,gl.CLAMP_TO_EDGE);
+    for(const p of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_3D,p,gl.LINEAR);
+    gl.uniform1i(uniform(i?'furniture':'field'),i);
+    }
+    const disp=uniform('displacement'),sh=uniform('shift');
+    gl.uniform3fv(uniform('origin'),cfg.origin);gl.uniform3fv(uniform('invSpan'),cfg.dims.map(n=>1/(n*cfg.spacing)));
+    gl.enable(gl.DEPTH_TEST);gl.depthFunc(gl.LEQUAL);gl.clearColor(0,0,0,0);gl.blendFuncSeparate(gl.SRC_ALPHA,gl.ONE_MINUS_SRC_ALPHA,gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+    if(gl.getError()!==gl.NO_ERROR)throw new Error('3D scene could not be loaded');
+    render=(c,w,h)=>{
+        const [r,u,b]=basis(c),eye=add(c.center,b,c.dist);
+        gl.viewport(0,0,w,h);gl.disable(gl.BLEND);gl.depthMask(true);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+        gl.uniform3fv(ctr,c.center);gl.uniform3fv(R,r);gl.uniform3fv(U,u);gl.uniform3fv(B,b);gl.uniform3fv(E,eye);
+        gl.uniform4f(lens,c.dist,c.half,c.projection,w/h);gl.uniform2f(off,c.dx,c.dy);
+        let offset=0;
+        const e=add(c.center,b,Math.min(12,c.dist));
+        const low=eye[1]<2.44&&eye[0]>0&&eye[0]<4.77&&eye[2]>-2.91&&eye[2]<3.34;
+        const visible=[true,e[0]>=-.06,e[0]<=4.83,e[2]>=-2.97,c.pitch<1.527,low,e[2]>=-2.97,true];
+        const slide=mode==='plan'?Number($('tablePosition').value)/100:0;
+        gl.uniform1f(sh,slide);
+        for(let i=0;i<16;i++){
+            gl.uniform1f(disp,i%8===7?slide:0);
+            if(i===8){gl.enable(gl.BLEND);gl.depthMask(false)}
+            if(cfg.groups[i]&&visible[i%8]) gl.drawElements(gl.TRIANGLES,cfg.groups[i],gl.UNSIGNED_INT,offset);
+            offset+=cfg.groups[i]*4;
+        }
+    };
+    activate();
+}
+function activate(){
+    document.body.classList.add('live');
+    select(['plan','lounge','overview','visual'].includes(location.hash.slice(1))?location.hash.slice(1):'overview',false);controls();
+}
+function fallback(reason){
+    console.warn(reason);render=null;cancelAnimationFrame(pending);cancelAnimationFrame(transition);document.body.classList.remove('live');
+    $('message').textContent='Showing a still preview. Reload in a current browser to open the interactive model.';
+}
+canvas.addEventListener('webglcontextlost',()=>fallback('Graphics context lost'));
+window.addEventListener('pageshow',()=>draw());
+window.addEventListener('DOMContentLoaded',()=>launch().catch(fallback));
+</script>
+
+</body>
+</html>
